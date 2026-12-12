@@ -2899,6 +2899,7 @@ window.QuartoSupport = function () {
       </script>
     
 
+<!-- added by publish_site.py -->
 <a id="all-lectures" href="index.html">← All lectures</a>
 <style>
 #all-lectures { position: fixed; top: 12px; left: 16px; z-index: 40; font: 17px "Libertinus Serif", serif;
@@ -2924,4 +2925,27 @@ window.QuartoSupport = function () {
   document.addEventListener("touchstart", show, { passive: true });
 })();
 </script>
+<style>
+@media screen and (max-aspect-ratio: 1/1) {
+  .reveal.show-notes { max-height: var(--fitted-slide-height); }
+  .reveal.show-notes .speaker-notes { height: calc(100vh - var(--fitted-slide-height));
+                                      height: calc(100dvh - var(--fitted-slide-height)); }
+}
+</style>
+<script>
+(function () {
+  if (!/[?&]showNotes=true/.test(location.search)) return;
+  function slideView() {
+    var config = Reveal.getConfig();
+    document.documentElement.style.setProperty("--fitted-slide-height", 100 * config.height / config.width + "vw");
+    if (Reveal.isScrollView()) {
+      Reveal.configure({ scrollActivationWidth: null });
+      Reveal.toggleScrollView(false);
+    }
+    Reveal.layout();
+  }
+  if (Reveal.isReady()) slideView(); else Reveal.on("ready", slideView);
+})();
+</script>
+<!-- end of what publish_site.py added -->
 </body></html>
